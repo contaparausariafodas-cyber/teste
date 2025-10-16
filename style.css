@@ -1,0 +1,42 @@
+/* Minimalist instant navigation via :target */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:#fff;color:#0f172a;display:flex;align-items:center;justify-content:center;padding:32px}
+.app{width:100%;max-width:920px}
+
+/* panels */
+.panel{display:none}
+.panel.show{display:block}
+/* show target instantly */
+:target{display:block}
+:target .panel{display:block}
+
+/* card */
+.card{width:100%;padding:28px;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.logo{max-width:220px;height:auto;display:block;margin-bottom:4px}
+.text-lines{font-size:16px;line-height:1.6;text-align:left;max-width:640px}
+.controls{display:flex;gap:12px;justify-content:center;align-items:center;margin-top:6px}
+.btn{display:inline-block;padding:10px 16px;border-radius:8px;border:1px solid transparent;background:#111827;color:#fff;font-weight:600;text-decoration:none}
+.btn.ghost{background:transparent;color:#111827;border:1px solid #e5e7eb}
+.btn.primary{background:#111827}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.small-note{font-size:14px;color:#475569;text-align:center;max-width:640px}
+.media{max-width:90vw;height:auto}
+.media.small{max-width:400px}
+.image-large{max-width:90vw;max-height:80vh;object-fit:contain}
+
+/* ensure :target sections show and others hide */
+section:target{display:block}
+section:target ~ section{display:none}
+
+/* default show home when no hash */
+@media (min-width:0px){
+  body:not(:target) section#home {display:block}
+}
+
+/* simple responsive adjustments */
+@media (max-width:600px){
+  .logo{max-width:160px}
+  .text-lines{font-size:15px}
+  .btn{padding:10px 14px}
+}
